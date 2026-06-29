@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>新進實習生歡迎頁｜水深之處</title>
+    <style>
+      :root {
+        --bg: #fbf7ef;
+        --paper: #fffefb;
+        --cream: #f4ecdd;
+        --cream-2: #fff8ea;
+        --ink: #30332f;
+        --muted: #74776f;
+        --line: #eadfce;
+        --gold: #f5aa2d;
+        --gold-soft: #fff2ca;
+        --sage: #eef5ed;
+        --sage-text: #486757;
+        --clay: #fbefea;
+        --clay-text: #805348;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        color: var(--ink);
+        background: var(--bg);
+        font-family: "Yuanti TC", "Hiragino Maru Gothic ProN", "jf open 粉圓", "Gen Jyuu Gothic", "M PLUS Rounded 1c", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        line-height: 1.65;
+      }
+
+      img,
+      svg {
+        display: block;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page-width {
+        width: min(1080px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .hero {
+        position: relative;
+        display: block;
+        background: var(--cream-2);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        position: relative;
+        padding: 20px 0;
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #4a4e48;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 16px;
+      }
+
+      .nav-links a {
+        color: #565a52;
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 12px;
+        color: #8a6420;
+        font-size: 0.86rem;
+        font-weight: 800;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 26px;
+        height: 3px;
+        border-radius: 999px;
+        background: var(--gold);
+      }
+
+      h1,
+      h2 {
+        margin: 0;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        max-width: 760px;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        line-height: 1.08;
+      }
+
+      .hero-copy {
+        max-width: 540px;
+        margin: 16px 0 0;
+        color: #60645d;
+        font-size: clamp(1rem, 2vw, 1.18rem);
+      }
+
+      main {
+        padding: 48px 0 68px;
+      }
+
+      section + section {
+        margin-top: 64px;
+      }
+
+      .section-head {
+        max-width: 680px;
+        margin-bottom: 24px;
+      }
+
+      h2 {
+        color: var(--ink);
+        font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+        line-height: 1.12;
+      }
+
+      .section-head p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .guide-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+        gap: 22px;
+      }
+
+      .guide-card,
+      .resource-card,
+      .person {
+        border: 1px solid rgba(234, 223, 206, 0.86);
+        border-radius: 8px;
+        background: var(--paper);
+      }
+
+      .guide-card {
+        padding: 26px;
+      }
+
+      .guide-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 16px;
+        color: #4b4f48;
+        font-size: 1.16rem;
+        font-weight: 800;
+      }
+
+      .guide-icon {
+        width: 34px;
+        height: 34px;
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        background: var(--gold-soft);
+      }
+
+      .reminders {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .reminders li {
+        position: relative;
+        padding-left: 24px;
+        color: #555951;
+      }
+
+      .reminders li::before {
+        content: "";
+        position: absolute;
+        top: 0.73em;
+        left: 4px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+
+      .reminders strong {
+        color: var(--ink);
+      }
+
+      .resources {
+        display: grid;
+        gap: 12px;
+      }
+
+      .resource-card {
+        min-height: 86px;
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr) 20px;
+        align-items: center;
+        gap: 14px;
+        padding: 18px;
+        color: inherit;
+        text-decoration: none;
+        transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+      }
+
+      .resource-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(245, 170, 45, 0.48);
+        background: #fffdfa;
+      }
+
+      .resource-icon,
+      .arrow {
+        color: #8a6420;
+      }
+
+      .resource-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--gold-soft);
+      }
+
+      .resource-card h3 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1rem;
+        line-height: 1.25;
+      }
+
+      .resource-card p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .people-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        gap: 22px;
+      }
+
+      .person {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .portrait {
+        height: 224px;
+        flex: 0 0 auto;
+        background: var(--cream);
+      }
+
+      .portrait img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .portrait-placeholder {
+        height: 224px;
+        display: grid;
+        place-items: center;
+        background: var(--cream);
+      }
+
+      .portrait-placeholder span {
+        width: 76px;
+        height: 76px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #7b673e;
+        background: var(--gold-soft);
+        font-size: 1.45rem;
+        font-weight: 800;
+      }
+
+      .person-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 22px;
+      }
+
+      .role {
+        width: fit-content;
+        max-width: 100%;
+        min-height: 30px;
+        display: inline-flex;
+        align-items: center;
+        margin-top: 14px;
+        border-radius: 999px;
+        padding: 5px 11px;
+        color: #745116;
+        background: var(--gold-soft);
+        font-size: 0.82rem;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+      }
+
+      .role.video {
+        color: var(--clay-text);
+        background: var(--clay);
+      }
+
+      .person h3 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.42rem;
+        line-height: 1.28;
+        letter-spacing: 0;
+      }
+
+      .english-name {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 600;
+      }
+
+      .nickname {
+        width: fit-content;
+        max-width: 100%;
+        display: inline-flex;
+        margin-top: 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 10px;
+        color: #60645d;
+        background: #fff;
+        font-size: 0.82rem;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+
+      .status-badge {
+        width: fit-content;
+        max-width: 100%;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        border-radius: 999px;
+        padding: 5px 11px;
+        color: #72500f;
+        background: var(--gold-soft);
+        font-size: 0.84rem;
+        font-weight: 800;
+      }
+
+      .bio {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .help {
+        margin-top: auto;
+        padding-top: 20px;
+      }
+
+      .help-title {
+        margin: 0 0 9px;
+        color: #565a52;
+        font-size: 0.87rem;
+        font-weight: 800;
+      }
+
+      .help-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .help-tags span {
+        min-height: 30px;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 5px 10px;
+        color: var(--sage-text);
+        background: var(--sage);
+        font-size: 0.81rem;
+        font-weight: 700;
+      }
+
+      .person:nth-child(2n) .help-tags span {
+        color: var(--clay-text);
+        background: var(--clay);
+      }
+
+      .training-intro {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 28px;
+      }
+
+      .training-intro p {
+        margin: 0;
+        border: 1px solid rgba(234, 223, 206, 0.86);
+        border-radius: 8px;
+        padding: 22px;
+        color: #565951;
+        background: var(--paper);
+      }
+
+      .subsection-title {
+        margin: 34px 0 16px;
+        color: var(--ink);
+        font-size: 1.28rem;
+        line-height: 1.3;
+      }
+
+      .course-grid,
+      .stage-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .course-card,
+      .stage-card {
+        border: 1px solid rgba(234, 223, 206, 0.86);
+        border-radius: 8px;
+        padding: 22px;
+        background: var(--paper);
+      }
+
+      .course-card h3,
+      .stage-card h3 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.12rem;
+        line-height: 1.35;
+      }
+
+      .course-card ul,
+      .stage-card ul {
+        display: grid;
+        gap: 9px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .course-card li,
+      .stage-card li {
+        position: relative;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .course-card li::before,
+      .stage-card li::before {
+        content: "";
+        position: absolute;
+        top: 0.75em;
+        left: 2px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+
+      .stage-card {
+        border-top: 4px solid var(--gold);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        background: #fffbf3;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      .footer-inner img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+      }
+
+      @media (max-width: 940px) {
+        .guide-layout,
+        .people-grid,
+        .course-grid,
+        .stage-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .guide-card {
+          grid-column: 1 / -1;
+        }
+
+        .training-intro {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page-width {
+          width: calc(100% - 32px);
+        }
+
+        .hero {
+          min-height: 0;
+        }
+
+        .nav {
+          padding: 16px 0;
+        }
+
+        .brand {
+          font-size: 0.86rem;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        main {
+          padding: 40px 0 54px;
+        }
+
+        section + section {
+          margin-top: 52px;
+        }
+
+        .guide-layout,
+        .people-grid,
+        .course-grid,
+        .stage-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .guide-card {
+          padding: 22px;
+        }
+
+        .portrait {
+          height: min(68vw, 310px);
+        }
+
+        .portrait-placeholder {
+          height: min(68vw, 310px);
+        }
+
+        .person-body {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav" aria-label="主要導覽">
+        <div class="nav-inner page-width">
+          <div class="brand">
+            <img src="assets/logo.jpg" alt="水深之處標誌">
+            <span>水深之處</span>
+          </div>
+          <div class="nav-links">
+            <a href="#guide">實習資訊</a>
+            <a href="#team">團隊成員</a>
+            <a href="#training">實習內容與培訓規劃</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-width">
+      <section id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <h2 id="guide-title">實習資訊</h2>
+        </div>
+
+        <div class="guide-layout">
+          <article class="guide-card">
+            <h3 class="guide-title">
+              提醒事項
+            </h3>
+            <ul class="reminders">
+              <li>每天上班時間為 <strong>09:00</strong>，請於 09:00 前完成報到。</li>
+              <li>每天需完成上下班打卡。</li>
+              <li>每天需填寫工作紀要。</li>
+              <li>如需請假，請先告知主管，並於打卡系統提出申請。</li>
+            </ul>
+          </article>
+
+          <div class="resources" aria-label="工作檔案">
+            <a class="resource-card" href="https://reurl.cc/Q2zzlZ" target="_blank" rel="noopener noreferrer" aria-label="開啟工作紀要">
+              <span class="resource-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M14 3v5h5M9.5 12h5M9.5 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>
+                <h3>工作紀要</h3>
+                <p>每天記錄工作進度</p>
+              </span>
+              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a class="resource-card" href="https://reurl.cc/1O4Y7V" target="_blank" rel="noopener noreferrer" aria-label="開啟共用雲端">
+              <span class="resource-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 8.5h7l2 2h7v8.5H4V8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M4 8.5V6h6l2 2.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>
+                <h3>共用雲端</h3>
+                <p>查看素材與工作檔案</p>
+              </span>
+              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a class="resource-card" href="https://liff.line.me/2009729946-4h3C" target="_blank" rel="noopener noreferrer" aria-label="開啟打卡系統">
+              <span class="resource-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>
+                <h3>打卡系統</h3>
+                <p>上下班打卡與請假申請</p>
+              </span>
+              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="team" aria-labelledby="team-title">
+        <div class="section-head">
+          <h2 id="team-title">團隊成員</h2>
+        </div>
+
+        <div class="people-grid">
+          <article class="person">
+            <div class="portrait">
+              <img src="assets/esther.png" alt="黃令媛照片">
+            </div>
+            <div class="person-body">
+              <h3>黃令媛</h3>
+              <span class="english-name">Esther</span>
+              <span class="role">視覺美術設計｜社群內容編輯</span>
+              <p class="bio">水深之處網站內容編輯、網站視覺設計與 Facebook 社群圖文製作。</p>
+              <div class="help">
+                <p class="help-title">主要工作內容：</p>
+                <div class="help-tags">
+                  <span>禧樂禮品網站</span>
+                  <span>水深 Facebook 社群經營</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="portrait">
+              <img src="assets/peiyu.jpg" alt="翁佩妤 照片">
+            </div>
+            <div class="person-body">
+              <h3>翁佩妤</h3>
+              <span class="role">視覺美術設計｜社群內容編輯</span>
+              <p class="bio">Instagram 社群圖文設計、視覺製作與品牌內容經營。</p>
+              <div class="help">
+                <p class="help-title">主要工作內容：</p>
+                <div class="help-tags">
+                  <span>水深 Instagram 社群經營</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="portrait">
+              <img src="assets/weiling.jpg" alt="蔣韋玲 照片">
+            </div>
+            <div class="person-body">
+              <h3>蔣韋玲</h3>
+              <span class="role">視覺美術設計｜商品企劃</span>
+              <p class="bio">福音商品企劃與開發、品牌形象維護及相關內容製作。</p>
+              <div class="help">
+                <p class="help-title">主要工作內容：</p>
+                <div class="help-tags">
+                  <span>禧樂禮品網站</span>
+                  <span>禧樂禮品社群經營</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="portrait">
+              <img src="assets/yiling.jpg" alt="唐翊綾 照片">
+            </div>
+            <div class="person-body">
+              <h3>唐翊綾</h3>
+              <span class="role">視覺美術設計｜社群內容編輯</span>
+              <span class="status-badge">🟡 目前育嬰假中</span>
+              <p class="bio">水深之處視覺設計、網站內容與 Facebook 社群圖文製作。</p>
+              <div class="help">
+                <p class="help-title">主要工作內容：</p>
+                <div class="help-tags">
+                  <span>水深之處網站</span>
+                  <span>水深 Facebook 社群經營</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="portrait">
+              <img src="assets/belinda.png" alt="趙苡丞照片">
+            </div>
+            <div class="person-body">
+              <h3>趙苡丞</h3>
+              <span class="english-name">Belinda</span>
+              <span class="role video">影音編輯</span>
+              <p class="bio">影音企劃、拍攝、剪輯、後製及影音內容製作。</p>
+              <div class="help">
+                <p class="help-title">主要工作內容：</p>
+                <div class="help-tags">
+                  <span>水深 YouTube 頻道</span>
+                  <span>水深影音社群經營</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="portrait">
+              <img src="assets/yuhan.jpg" alt="張喻涵 照片">
+            </div>
+            <div class="person-body">
+              <h3>張喻涵</h3>
+              <span class="role video">影音編輯｜配音員</span>
+              <p class="bio">Podcast 節目企劃、錄製、後製及配音相關工作。</p>
+              <div class="help">
+                <p class="help-title">主要工作內容：</p>
+                <div class="help-tags">
+                  <span>水深 Podcast 頻道</span>
+                  <span>水深 Podcast 社群經營</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="portrait">
+              <img src="assets/yuzhen.png" alt="彭語箴 圖像">
+            </div>
+            <div class="person-body">
+              <h3>彭語箴</h3>
+              <span class="role video">影音編輯</span>
+              <p class="bio">影音企劃、拍攝、剪輯、後製及 Podcast、YouTube 影音內容製作。</p>
+              <div class="help">
+                <p class="help-title">主要工作內容：</p>
+                <div class="help-tags">
+                  <span>水深 Podcast 頻道</span>
+                  <span>水深 YouTube 頻道</span>
+                  <span>水深影音社群經營</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="portrait-placeholder">
+              <span>蔡</span>
+            </div>
+            <div class="person-body">
+              <h3>蔡輝禧</h3>
+              <span class="role">資料待補</span>
+              <p class="bio">成員資訊將於確認後更新。</p>
+              <div class="help">
+                <p class="help-title">主要工作內容：</p>
+                <div class="help-tags">
+                  <span>待補</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="portrait-placeholder">
+              <span>潘</span>
+            </div>
+            <div class="person-body">
+              <h3>潘建宇</h3>
+              <span class="role">資料待補</span>
+              <p class="bio">成員資訊將於確認後更新。</p>
+              <div class="help">
+                <p class="help-title">主要工作內容：</p>
+                <div class="help-tags">
+                  <span>待補</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="portrait-placeholder">
+              <span>陶</span>
+            </div>
+            <div class="person-body">
+              <h3>陶國清</h3>
+              <span class="role">資料待補</span>
+              <p class="bio">成員資訊將於確認後更新。</p>
+              <div class="help">
+                <p class="help-title">主要工作內容：</p>
+                <div class="help-tags">
+                  <span>待補</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="training" aria-labelledby="training-title">
+        <div class="section-head">
+          <h2 id="training-title">實習內容與培訓規劃</h2>
+        </div>
+
+        <div class="training-intro">
+          <p>透過參與水深之處福音媒體內容的製作與推廣，實習生將學習文字編輯、影音製作及平面設計等實務技能，了解網路媒體內容產製、品牌經營與社群傳播的運作模式。</p>
+          <p>藉由實際參與福音內容企劃、視覺設計及影音專案執行，培養內容整合、創意表達、團隊合作及問題解決能力，並建立數位媒體產業之專業素養與實務經驗。</p>
+        </div>
+
+        <h3 class="subsection-title">實習課程內容</h3>
+        <div class="course-grid">
+          <article class="course-card">
+            <h3>文字編輯</h3>
+            <ul>
+              <li>福音文章與社群貼文編輯</li>
+              <li>文案撰寫與校稿</li>
+              <li>標題發想與內容優化</li>
+              <li>網站文章上架與排版</li>
+              <li>社群平台內容規劃</li>
+              <li>SEO 基礎概念學習</li>
+            </ul>
+          </article>
+
+          <article class="course-card">
+            <h3>影音製作</h3>
+            <ul>
+              <li>短影音企劃與腳本撰寫</li>
+              <li>拍攝器材與錄影技巧學習</li>
+              <li>影片剪輯與後製</li>
+              <li>字幕製作與音效處理</li>
+              <li>社群影音內容優化</li>
+              <li>YouTube、Instagram、Threads 影音發布流程</li>
+            </ul>
+          </article>
+
+          <article class="course-card">
+            <h3>平面設計</h3>
+            <ul>
+              <li>社群貼文視覺設計</li>
+              <li>福音文章封面設計</li>
+              <li>活動宣傳視覺製作</li>
+              <li>品牌視覺識別應用</li>
+              <li>圖文排版與資訊設計</li>
+              <li>Adobe Photoshop、Illustrator 等設計軟體實務操作</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subsection-title">教師輔導實習規劃</h3>
+        <div class="stage-grid">
+          <article class="stage-card">
+            <h3>第一階段｜基礎培訓與平台認識</h3>
+            <ul>
+              <li>了解水深之處品牌定位與內容風格</li>
+              <li>熟悉網站與社群平台運作</li>
+              <li>學習編輯、影音與設計工作流程</li>
+              <li>參與內容製作會議</li>
+            </ul>
+          </article>
+
+          <article class="stage-card">
+            <h3>第二階段｜內容製作與實務操作</h3>
+            <ul>
+              <li>協助文章編輯與社群文案撰寫</li>
+              <li>參與短影音製作</li>
+              <li>執行社群貼文與視覺設計</li>
+              <li>完成指定專案內容</li>
+            </ul>
+          </article>
+
+          <article class="stage-card">
+            <h3>第三階段｜獨立執行與成果整合</h3>
+            <ul>
+              <li>獨立完成內容企劃與製作</li>
+              <li>完成專案</li>
+              <li>整理作品成果與學習紀錄</li>
+              <li>實習成果發表與檢討</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner page-width">
+        <span>© 水深之處</span>
+        <img src="assets/logo.jpg" alt="水深之處標誌">
+      </div>
+    </footer>
+  </body>
+</html>
